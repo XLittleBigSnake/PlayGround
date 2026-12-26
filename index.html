@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#171a13" />
+  <title>Little Big Snake — Meadow Mayhem</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="game" aria-label="Snake arena game"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Meadow Mayhem home"><span class="brand-mark">✦</span><span>MEADOW<span class="brand-light"> MAYHEM</span><small>GROW WILD</small></span></a>
+      <div class="top-actions">
+        <div class="wallet"><span class="coin-icon">◈</span><span id="coin-count">120</span><span class="wallet-label">COINS</span></div>
+        <button class="icon-button" id="sound-toggle" aria-label="Toggle sound">♫</button>
+        <button class="avatar-button" id="open-shop" aria-label="Open skin shop"><span class="avatar-snake" id="avatar-button">〰</span></button>
+      </div>
+    </header>
+
+    <section class="game-hud" id="game-hud" hidden>
+      <div class="hud-left">
+        <div class="score-card"><span class="eyebrow">YOUR LENGTH</span><strong id="score-value">12</strong><span class="score-unit">segments</span></div>
+        <div class="rank-pill"><span>♛</span><b id="rank-value">#18</b><small>RANK</small></div>
+      </div>
+      <div class="hud-center"><span class="live-dot"></span><span>MEADOW ARENA</span><i>•</i><span id="alive-count">75</span><span>slithering</span></div>
+      <button class="pause-button" id="pause-button" aria-label="Pause game">Ⅱ</button>
+      <div class="powerup-toast" id="powerup-toast"></div>
+    </section>
+
+    <aside class="leaderboard" id="leaderboard" hidden>
+      <div class="panel-kicker">THE TOP 5 <span>↗</span></div>
+      <ol id="leader-list"></ol>
+    </aside>
+    <div class="minimap-frame" id="minimap-frame" hidden>
+      <canvas id="minimap" width="168" height="168"></canvas>
+      <span class="map-label">ARENA RADAR</span>
+      <span class="map-legend"><i class="dot-player"></i> YOU <i class="dot-bot"></i> BOTS</span>
+    </div>
+    <div class="powerbar" id="powerbar" hidden></div>
+    <div class="controls-hint" id="controls-hint" hidden><span>↗</span> MOVE <kbd>WASD</kbd><kbd>← ↑ → ↓</kbd><span class="hint-divider">·</span><kbd>SPACE</kbd> BOOST</div>
+    <div class="mobile-controls" id="mobile-controls" hidden>
+      <div class="joystick" id="joystick"><div class="joy-ring"></div><div class="joy-knob" id="joy-knob"></div><span class="joy-label">STEER</span></div>
+      <button class="boost-button" id="boost-button"><span>⚡</span><b>BOOST</b></button>
+    </div>
+
+    <section class="screen welcome-screen" id="welcome-screen">
+      <div class="welcome-copy">
+        <div class="season-tag"><span></span> SEASON 04 <b>·</b> THE GOLDEN GROVE</div>
+        <h1>Small snake.<br><em>Big appetite.</em></h1>
+        <p>Slither, snack, and climb your way to the top.<br>In this meadow, the boldest snake wins.</p>
+        <div class="welcome-buttons"><button class="primary-button" id="play-button">PLAY MEADOW <span>→</span></button><button class="secondary-button" id="welcome-shop">✦ &nbsp; SNAKE STUDIO</button></div>
+        <div class="how-to"><div class="how-icon">⌁</div><span><b>GROW BIGGER</b><small>Eat the meadow. Outsmart the pack.</small></span><i>01</i></div>
+      </div>
+      <div class="welcome-bottom"><span>✦ &nbsp; 75 SNAKES IN THE MEADOW</span><span>NO TWO RUNS ARE THE SAME &nbsp; ↗</span></div>
+      <div class="hero-snake"><div class="hero-orbit"></div><div class="hero-caption"><span>MEET YOUR SNAKE</span><b id="welcome-skin-name">CITRUS SWIRL</b></div></div>
+    </section>
+
+    <section class="screen death-screen" id="death-screen" hidden>
+      <div class="death-card"><div class="death-icon">✦</div><div class="season-tag">A LOVELY LITTLE RUN</div><h2>Well, that<br><em>got tangled.</em></h2><p>You reached <b id="final-score">12 segments</b> and finished <b id="final-rank">#18</b>.</p><div class="death-reward">◈ <span id="run-coins">+8</span> meadow coins collected</div><div class="death-actions"><button class="primary-button" id="respawn-button">SLITHER AGAIN <span>→</span></button><button class="secondary-button" id="spectate-button">◉ &nbsp; SPECTATE</button></div><button class="text-button" id="home-button">BACK TO THE MEADOW</button></div>
+    </section>
+
+    <section class="screen pause-screen" id="pause-screen" hidden><div class="pause-card"><div class="season-tag">TAKE A BREATHER</div><h2>Paused<span>.</span></h2><p>The meadow will wait for you.</p><button class="primary-button" id="resume-button">BACK TO SLITHERING <span>→</span></button><button class="text-button" id="pause-home">LEAVE THIS RUN</button></div></section>
+
+    <div class="modal-backdrop" id="shop-modal" hidden>
+      <section class="shop-panel">
+        <button class="close-button" id="close-shop" aria-label="Close shop">×</button>
+        <div class="shop-header"><div><div class="season-tag">SNAKE STUDIO <b>·</b> 52 LOOKS</div><h2>Find your <em>vibe.</em></h2><p>Every snake has a story. Pick yours.</p></div><div class="shop-wallet">◈ <b id="shop-coins">120</b></div></div>
+        <div class="shop-filters" id="shop-filters"><button class="filter active" data-rarity="All">ALL <span>52</span></button><button class="filter" data-rarity="Common">COMMON</button><button class="filter" data-rarity="Rare">RARE</button><button class="filter" data-rarity="Epic">EPIC</button><button class="filter" data-rarity="Legendary">LEGENDARY</button></div>
+        <div class="skin-grid" id="skin-grid"></div>
+        <div class="shop-footer"><div><b id="selected-skin-name">Citrus Swirl</b><span id="selected-skin-rarity">COMMON · EQUIPPED</span></div><button class="primary-button small" id="equip-button">EQUIPPED <span>✓</span></button></div>
+      </section>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+    <footer class="site-note">A fresh little arena adventure <span>✦</span> WASD / ARROWS TO STEER <span>✦</span> SPACE TO BOOST</footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
